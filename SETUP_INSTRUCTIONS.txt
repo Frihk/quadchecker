@@ -1,0 +1,253 @@
+================================================================================
+QUADCHECKER - COMPLETE SETUP & USAGE INSTRUCTIONS
+================================================================================
+
+PROJECT OVERVIEW
+================================================================================
+The quadchecker program identifies which of 5 ASCII art patterns (quad functions)
+was used to create a rectangle. It's a great example of pattern recognition and
+code validation.
+
+WHAT YOU HAVE
+================================================================================
+
+Essential Files:
+  ✓ go.mod              - Go module definition
+  ✓ main.go             - Main program (fully commented with explanations)
+
+Documentation Files:
+  ✓ README.md           - Complete detailed documentation
+  ✓ QUICKSTART.md       - Quick reference guide
+  ✓ PRESENTER_GUIDE.md  - Guide for explaining to your team
+
+Test Files (Optional but Useful):
+  ✓ quadA, quadB, quadC, quadD, quadE  - Executable test programs
+  ✓ quadA.go, quadB.go, ..., quadE.go  - Source code for executables
+
+QUICK START (3 STEPS)
+================================================================================
+
+Step 1: Navigate to the directory
+  $ cd /home/mightpush/test-go/quadchecker
+
+Step 2: Build the program
+  $ go build -o quadchecker main.go
+
+Step 3: Run a test
+  $ ./quadA 3 3 | go run main.go
+  Expected: [quadA] [3] [3]
+
+UNDERSTANDING THE CODE
+================================================================================
+
+Main Functions (all in main.go):
+  • quadA(width, height) → Uses: o, -, |
+  • quadB(width, height) → Uses: /, \, *
+  • quadC(width, height) → Uses: A, B, C (top/bottom)
+  • quadD(width, height) → Uses: A, B, C (left/right)
+  • quadE(width, height) → Uses: A, B, C (diagonal)
+  • main()              → Reads input, finds matches, prints results
+
+How It Works:
+  1. Read ASCII rectangle from input
+  2. Extract width and height
+  3. Validate all lines have same width
+  4. Generate all 5 quad patterns
+  5. Compare each pattern with input
+  6. Sort matches alphabetically
+  7. Print results in format: [quadX] [width] [height]
+
+IMPORTANT: Function Names in Different Files
+================================================================================
+
+In main.go:           In test files:
+  quadA()              genA()
+  quadB()              genB()
+  quadC()              genC()
+  quadD()              genD()
+  quadE()              genE()
+
+WHY?
+The main program has functions named quadA, quadB, etc. because they ARE the
+quad functions being checked. The test files use genA, genB, etc. because they're
+GENERATORS for testing purposes. When compiled to executables, the executable
+name (quadA, quadB) is what matters, not the function name inside.
+
+LOGIC MUST MATCH:
+The quadA() function in main.go must produce EXACTLY the same output as the
+genA() function in quadA.go. This ensures tests pass.
+
+TESTING
+================================================================================
+
+To test the program, you can use the built executables:
+
+Test 1: Single Match
+  $ ./quadA 3 3 | go run main.go
+  Expected: [quadA] [3] [3]
+
+Test 2: Multiple Matches (1×1 matches all letter-based quads)
+  $ ./quadC 1 1 | go run main.go
+  Expected: [quadC] [1] [1] || [quadD] [1] [1] || [quadE] [1] [1]
+
+Test 3: Different Pattern
+  $ ./quadB 4 3 | go run main.go
+  Expected: [quadB] [4] [3]
+
+Test 4: Invalid Input (wrong dimensions)
+  $ echo "0 0" | go run main.go
+  Expected: Not a quad function
+
+Test 5: Malformed Input (inconsistent widths)
+  $ echo -n "o--o"$'\n'"|"$'\n'"o" | go run main.go
+  Expected: Not a quad function
+
+HOW TO CREATE TEST EXECUTABLES
+================================================================================
+
+The test executables are already created, but if you need to recreate them:
+
+Create and build quadA:
+  $ cat > quadA.go << 'END'
+  package main
+  import ("fmt"; "os"; "strconv")
+  func genA(w, h int) string {
+    if w <= 0 || h <= 0 { return "" }
+    b := make([]byte, 0, (w+1)*h)
+    for r := 0; r < h; r++ {
+      for c := 0; c < w; c++ {
+        if (r==0 && c==0) || (r==0 && c==w-1) || 
+           (r==h-1 && c==0) || (r==h-1 && c==w-1) {
+          b = append(b, 'o')
+        } else if r==0 || r==h-1 {
+          b = append(b, '-')
+        } else if c==0 || c==w-1 {
+          b = append(b, '|')
+        } else {
+          b = append(b, ' ')
+        }
+      }
+      b = append(b, '\n')
+    }
+    return string(b)
+  }
+  func main() {
+    if len(os.Args) < 3 { return }
+    w, _ := strconv.Atoi(os.Args[1])
+    h, _ := strconv.Atoi(os.Args[2])
+    fmt.Print(genA(w, h))
+  }
+  END
+  $ go build -o quadA quadA.go
+
+After building all, you can delete the .go files to save space:
+  $ rm quadA.go quadB.go quadC.go quadD.go quadE.go
+
+Note: Each quad has the same structure with different characters and names.
+See README.md for the complete code.
+
+EXPLAINING TO YOUR TEAM
+================================================================================
+
+Simple Explanation:
+"This program figures out which of 5 different ASCII patterns was used to
+create a rectangle. It works by generating all 5 patterns in the same size as
+the input, comparing them, and telling you which one(s) match."
+
+Key Points to Cover:
+  1. What the 5 patterns look like (show examples)
+  2. How the program works (step by step)
+  3. Why same rectangle can match multiple patterns (e.g., 1×1)
+  4. The code structure (5 pattern functions + main function)
+  5. Why function names are different in test files
+
+For detailed presentation guide, see PRESENTER_GUIDE.md
+
+FILES TO SHARE
+================================================================================
+
+If sharing with others, include these files:
+
+Minimal:
+  ✓ main.go (with all comments)
+  ✓ go.mod
+
+Recommended:
+  ✓ main.go
+  ✓ go.mod
+  ✓ README.md
+  ✓ QUICKSTART.md
+
+Complete:
+  ✓ Everything above plus:
+  ✓ PRESENTER_GUIDE.md
+  ✓ SETUP_INSTRUCTIONS.txt (this file)
+  ✓ quadA, quadB, quadC, quadD, quadE (executables)
+
+COMMON PATTERNS
+================================================================================
+
+View quadA pattern (3×3):      $ ./quadA 3 3
+View quadB pattern (4×2):      $ ./quadB 4 2
+View quadC pattern (1×1):      $ ./quadC 1 1
+View and check pattern:        $ ./quadD 5 3 | go run main.go
+
+TROUBLESHOOTING
+================================================================================
+
+Problem: "command not found: ./quadA"
+Solution: Make sure you're in the quadchecker directory
+  $ cd /home/mightpush/test-go/quadchecker
+
+Problem: "go: command not found"
+Solution: Go is not installed. Install it from https://golang.org
+
+Problem: Test output shows "Not a quad function"
+Solution: Either the pattern didn't match any quad, or the input was malformed
+
+Problem: Can't see the full main.go code
+Solution: Use a text editor or command line:
+  $ less main.go
+  $ cat main.go | head -50
+
+LEARNING POINTS
+================================================================================
+
+This project teaches several concepts:
+
+1. Pattern Recognition
+   - How to compare data against known patterns
+   - Why validation is important
+
+2. Go Programming
+   - String manipulation (Split, TrimSuffix)
+   - Input/Output (ReadAll, Print)
+   - Functions and parameters
+   - Control flow (if/else, for loops, switch)
+
+3. Code Organization
+   - How to structure a program
+   - Why comments are important
+   - Function naming conventions
+
+4. Testing
+   - How to create test cases
+   - Why multiple test cases are needed
+
+NEXT STEPS
+================================================================================
+
+1. Read through main.go and understand the comments
+2. Run the test commands to see how it works
+3. Try creating your own test patterns
+4. Experiment with different dimensions
+5. Share with your team using the PRESENTER_GUIDE.md
+
+Questions? Review:
+  - README.md for detailed explanation
+  - QUICKSTART.md for quick reference
+  - PRESENTER_GUIDE.md for how to explain to others
+
+================================================================================
+END OF SETUP INSTRUCTIONS
+================================================================================

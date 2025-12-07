@@ -1,0 +1,35 @@
+# Executables
+quadA
+quadB
+quadC
+quadD
+quadE
+quadchecker
+
+# Source files (can be regenerated)
+quadA.go
+quadB.go
+quadC.go
+quadD.go
+quadE.go
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.exe
+*.exe~
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Go build cache
+.cache/
