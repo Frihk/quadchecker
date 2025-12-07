@@ -62,6 +62,7 @@ git push -u origin main
 ✓ .gitignore
 
 ✗ NOT pushed (ignored by .gitignore):
+
 - quadA, quadB, quadC, quadD, quadE (executables - can be compiled from source)
 - quadA.go, quadB.go, etc. (optional - can be regenerated)
 
@@ -103,6 +104,7 @@ To share with others, just give them the GitHub URL:
 `https://github.com/USERNAME/quadchecker`
 
 They can then run:
+
 ```bash
 git clone https://github.com/USERNAME/quadchecker.git
 cd quadchecker
